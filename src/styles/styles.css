@@ -1,0 +1,185 @@
+:root {
+    --main-color: #E5E4E2;
+    --second-main-color: #F2F2F2;
+    --border-color: #D3D3D3;
+    --font-color: #525252;
+    --positiv-accent-color: #49A649;
+    --positiv-accent-color-hover: #327132;
+    --negativ-accent-color: #ED4062;
+    --negativ-accent-color-hover: #BF1234;
+}   
+    
+/* 1. Use a more-intuitive box-sizing model */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+/* 2. Remove default margin */
+*:not(dialog) {
+  margin: 0;
+}
+
+/* 3. Enable keyword animations */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    interpolate-size: allow-keywords;
+  }
+}
+
+body {
+  /* 4. Increase line-height */
+  line-height: 1.5;
+  /* 5. Improve text rendering */
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 6. Improve media defaults */
+img, picture, video, canvas, svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* 7. Inherit fonts for form controls */
+input, textarea, select {
+  font: inherit;
+}
+
+/* 8. Avoid text overflows */
+p, h1, h2, h3, h4, h5, h6 {
+  overflow-wrap: break-word;
+}
+
+/* 9. Improve line wrapping */
+p {
+  text-wrap: pretty;
+}
+h1, h2, h3, h4, h5, h6 {
+  text-wrap: balance;
+}
+
+/*
+  10. Create a root stacking context
+*/
+#root, #__next {
+  isolation: isolate;
+}
+
+/*
+Source - https://stackoverflow.com/a/45890842
+Posted by Kevinleary.net, modified by community. See post 'Timeline' for change history
+Retrieved 2026-06-19, License - CC BY-SA 4.0
+*/
+
+button, input[type="submit"], input[type="reset"] {
+	background: none;
+	color: inherit;
+	border: none;
+	padding: 0;
+	font: inherit;
+	cursor: pointer;
+	outline: inherit;
+}
+
+body {
+    background-color: var(--main-color);
+    height: 100vh;
+    padding: 16px;
+    display: flex;
+    color: var(--font-color);
+    
+}
+header{
+    display: flex;
+    flex-direction: column;
+    width: 20%;
+}
+nav{
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+.navTopDiv{
+    margin-top: 16px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    flex-direction: column;
+    gap: 8px;
+    min-height: 40%;
+}
+.navTopDiv > button {
+    font-size: large;
+    color: var(--font-color);
+}
+.navTopDiv > button:hover{
+    color: black;
+}
+.navTopDiv > button:active{
+    font-size: x-large;
+}
+
+.navTopDiv > button:last-child{
+    color: var(--positiv-accent-color);
+}
+.navTopDiv > button:last-child:hover{
+    color: var(--positiv-accent-color-hover)
+}
+.navTopDiv > button:nth-last-child(2){
+    color: var(--negativ-accent-color)
+}
+.navTopDiv > button:nth-last-child(2):hover{
+    color: var(--negativ-accent-color-hover)
+}
+
+.navMidDiv{
+    min-height: 30%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+.navMidDiv > button {
+    font-size: large;
+}
+.navMidDiv > button:hover{
+    color: black;
+}
+.navMidDiv > button:active{
+    font-size: x-large;
+}
+.navBottomDiv{
+    
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+}
+
+.content{
+    background-color: var(--second-main-color);
+    border: solid 1px var(--border-color);
+    border-radius: 4px;
+    box-shadow: inset black 2px;
+    width: 80%;
+    padding: 16px;
+}
+.headingDiv {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 32px;
+}
+.content > .headingDiv > button{
+    border: solid 1px var(--border-color);
+    border-radius: 2px;
+    box-shadow: black 1px;
+    padding: 8px;
+}
+
+.taskContainer {
+    
+}
+
+.taskContainer > div {
+    border: solid 1px var(--border-color);
+}
