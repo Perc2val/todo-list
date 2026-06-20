@@ -8,6 +8,7 @@ class ToDoListElement {
         this.priority = priority;
         this.notes = notes;
         this.project = project;
+        this.status = status;
     }
 }
 

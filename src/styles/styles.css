@@ -183,3 +183,14 @@ nav{
 .taskContainer > div {
     border: solid 1px var(--border-color);
 }
+
+.dialogToDo{
+    width: 720px;
+    height: 720px;
+}
+.dialogToDo > form {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}

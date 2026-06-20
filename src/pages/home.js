@@ -1,10 +1,10 @@
 import { taskDoneToday, taskDoneWeek, taskDoneAllTime} from "../utils/stats";
-import { currentProject } from "../utils/currentProject";
+import { currentProject } from "../utils/project";
 
 
 const body = document.querySelector("body");
-
-
+const header = document.createElement("header");
+body.appendChild(header);
 
 function renderHomePage() {
     renderHomePageNav();
@@ -13,8 +13,8 @@ function renderHomePage() {
 }
 
 function renderHomePageNav(){
-    const header = document.createElement("header");
-    body.appendChild(header);
+    
+    
 
         const nav = document.createElement("nav");
         header.appendChild(nav);
@@ -36,9 +36,11 @@ function renderHomePageNav(){
             navMidDiv.classList.add("navMidDiv");
                 const navMidDivYourProjects = document.createElement("h3");
                     navMidDivYourProjects.textContent = "Your Projects"
-                const navMidDivYourProjectsList = document.createElement("div")
+                const navMidDivYourProjectsList = document.createElement("div");
+
                 const navMidDivYourProjectsButton = document.createElement("button");
-                    navMidDivYourProjectsButton.textContent = "New Project"
+                    navMidDivYourProjectsButton.textContent = "New Project";
+                    navMidDivYourProjectsButton.classList.add("projectButton")
                 navMidDiv.append(navMidDivYourProjects, navMidDivYourProjectsList, navMidDivYourProjectsButton);
 
             const navBottomDiv = document.createElement("div");
@@ -75,6 +77,7 @@ function renderHomePageContent() {
         const taskContainer = document.createElement("div");
         taskContainer.classList.add("taskContainer")
         const createToDoList = document.createElement("button");
+        createToDoList.classList.add("openModal");
         const titleContent = document.createElement("h3");
             titleContent.textContent = currentProject;
         const headingDiv = document.createElement("div");
@@ -84,4 +87,4 @@ function renderHomePageContent() {
         createToDoList.textContent = "NEW";
 
 }
-export {renderHomePage,}
+export {renderHomePage,renderHomePageNav};
